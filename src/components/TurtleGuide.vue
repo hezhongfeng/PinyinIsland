@@ -18,7 +18,7 @@ withDefaults(
       <ellipse class="shell" cx="62" cy="64" rx="35" ry="27" />
       <ellipse class="shell-inner" cx="62" cy="64" rx="21" ry="15" />
       <circle class="head" cx="106" cy="47" r="18" />
-      <g v-if="mood === 'point-home'" class="arm">
+      <g v-if="mood === 'point-home' || mood === 'point'" class="arm">
         <ellipse class="flipper" cx="122" cy="72" rx="12" ry="6" transform="rotate(-46 122 72)" />
       </g>
       <g v-if="mood === 'happy'">
@@ -40,6 +40,11 @@ withDefaults(
       <g v-if="mood === 'point-home'" class="bubble">
         <circle class="bubble-dot" cx="132" cy="16" r="13" />
         <path class="line" d="M126 16 132 11l6 5v7h-12z" />
+      </g>
+      <g v-else-if="mood === 'point'" class="bubble">
+        <circle class="bubble-dot" cx="132" cy="16" r="13" />
+        <path class="line" d="M132 22V11" />
+        <path class="line" d="m127.5 15.5 4.5 5 4.5-5" />
       </g>
     </svg>
   </div>

@@ -14,11 +14,12 @@ defineEmits<{ click: [] }>()
 </script>
 <template>
   <GraphicButton
-    :label="label"
+    :label="failed ? label + '（声音没有准备好）' : label"
     icon="speaker"
     size="lg"
     tone="card"
-    :pulse="playing || failed"
+    :playing="playing"
+    :attention="failed"
     :class="{ 'speaker-failed': failed }"
     :disabled="disabled"
     @click="$emit('click')"

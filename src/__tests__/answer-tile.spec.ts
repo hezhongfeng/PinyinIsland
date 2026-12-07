@@ -20,12 +20,36 @@ describe('答案牌零汉字', () => {
     }
   })
 
-  it('四根手指用图片而不是汉字「四」', () => {
-    const wrapper = mount(AnswerTile, {
-      props: { value: '四根手指', picture: true },
-    })
-    expect(wrapper.text()).toBe('')
-    expect(wrapper.get('img').attributes('src')).toBe('/pictures/four.jpg')
+  it('手指系列用同一只手绘制，不退化成汉字或 emoji', () => {
+    for (const value of ['一根手指', '四根手指', '五根手指']) {
+      const wrapper = mount(AnswerTile, {
+        props: { value, picture: true },
+      })
+      expect(wrapper.text(), value).toBe('')
+      expect(wrapper.find('.option-art').exists(), value).toBe(true)
+      expect(wrapper.find('img').exists(), value).toBe(false)
+      expect(wrapper.find('.pictogram').exists(), value).toBe(false)
+    }
+  })
+
+  it('同一道题的两幅图不混用照片与 emoji', () => {
+    for (const level of island5) {
+      for (const question of level.questions) {
+        const kinds = question.options.map((value) => {
+          const wrapper = mount(AnswerTile, {
+            props: { value, picture: true },
+          })
+          if (wrapper.find('.option-art').exists()) return 'art'
+          if (wrapper.find('img').exists()) return 'photo'
+          if (wrapper.find('.pictogram').exists()) return 'emoji'
+          return 'other'
+        })
+        expect(
+          new Set(kinds).size,
+          `${level.id} ${question.target}: ${question.options.join('／')}`,
+        ).toBe(1)
+      }
+    }
   })
 
   it('四声改成轨迹图形', () => {

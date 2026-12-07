@@ -24,9 +24,15 @@ const wrong = ref('')
 const reward = ref('')
 const direction = ref('')
 const blocked = ref(false)
+/** 正在演示正确操作：值为正确项，指向标记与按下态都挂在这一项上。 */
+const demoing = ref('')
+/** 复习题开场的图形过渡。 */
+const rewinding = ref(false)
 const held = ref<typeof store.level>()
 let active = true
 let reviewTimer: number | undefined
+let demoTimer: number | undefined
+let rewindTimer: number | undefined
 
 const lesson = computed(() => held.value ?? store.level)
 const options = computed(() =>
@@ -45,6 +51,7 @@ const demoQuestion = computed(
 )
 const mood = computed(() => {
   if (held.value) return 'happy'
+  if (demoing.value) return 'point'
   if (failed.value) return 'deaf'
   if (blocked.value) return 'point-home'
   if (playing.value) return 'talk'
@@ -77,6 +84,17 @@ function start() {
   void prompt(true)
 }
 
+/** 二次选错：演示一次正确操作，然后让孩子自己点（docs/screen-content.md:9）。 */
+function demonstrate() {
+  const correct = store.question?.options[0]
+  if (!correct) return
+  demoing.value = correct
+  demoTimer = window.setTimeout(() => {
+    demoing.value = ''
+    demoTimer = undefined
+  }, 1400)
+}
+
 async function hint(miss: boolean) {
   if (!store.run || !store.question || !store.level) return
   store.markHelp(miss)
@@ -104,6 +122,8 @@ async function hint(miss: boolean) {
     }
   }
   feedback.value = ''
+  // 第二次及以后选错：光靠语音「再选一次」孩子不知道点哪，演示一次正确操作。
+  if (miss && store.run.mistakes >= 2 && active) demonstrate()
   busy.value = false
 }
 
@@ -167,6 +187,15 @@ async function finishReview() {
   else if (store.run?.phase === 'quiz') await prompt(true)
 }
 
+/** 复习题开场：给一段图形过渡，避免上一题还在岛 5 选图、下一题突然变成岛 1 听音。 */
+function rewind() {
+  rewinding.value = true
+  rewindTimer = window.setTimeout(() => {
+    rewinding.value = false
+    rewindTimer = undefined
+  }, 1300)
+}
+
 onMounted(async () => {
   if (!store.run || !store.level) {
     void router.replace('/')
@@ -178,12 +207,17 @@ onMounted(async () => {
       ...(first ? ['我们一起送小船回家吧！'] : []),
       store.level.demo,
     )
-  } else if (store.run.phase === 'quiz') void prompt(true)
+  } else if (store.run.phase === 'quiz') {
+    if (store.run.kind === 'review') rewind()
+    void prompt(true)
+  }
 })
 
 onUnmounted(() => {
   active = false
   if (reviewTimer !== undefined) window.clearTimeout(reviewTimer)
+  if (demoTimer !== undefined) window.clearTimeout(demoTimer)
+  if (rewindTimer !== undefined) window.clearTimeout(rewindTimer)
 })
 </script>
 <template>
@@ -192,6 +226,7 @@ onUnmounted(() => {
     class="screen game"
     :class="{ night: lesson.id === '5-9' }"
     :data-island="lesson.island"
+    :data-phase="held ? 'quiz' : store.run.phase"
   >
     <div class="game-top">
       <GraphicButton
@@ -200,7 +235,7 @@ onUnmounted(() => {
         icon="home"
         size="md"
         tone="card"
-        :pulse="blocked"
+        :attention="blocked"
         @click="router.push('/')"
       />
       <TurtleGuide class="game-turtle" :mood="mood" />
@@ -215,8 +250,21 @@ onUnmounted(() => {
         :show-progress="store.run.phase === 'quiz'"
         :sign="lesson.island === 5 && store.run.phase === 'quiz'"
         :celebrate="!!held"
+        :finished="store.run.phase === 'finish'"
+        :hull="store.question?.hull || ''"
+        :sign-text="lesson.island === 5 ? store.question?.target : ''"
         @hint="hint(false)"
       />
+      <div v-if="rewinding" class="rewind-veil" aria-hidden="true">
+        <AppIcon name="rewind" />
+      </div>
+      <div
+        v-if="!held && store.run.phase === 'finish'"
+        class="stamp-seal"
+        aria-hidden="true"
+      >
+        <AppIcon name="stamp" />
+      </div>
     </div>
 
     <section class="deck">
@@ -255,9 +303,6 @@ onUnmounted(() => {
         >
           <i></i>
         </div>
-        <div v-if="lesson.island === 3 && demoQuestion" class="reading pinyin">
-          {{ demoQuestion.target }}
-        </div>
         <div class="row">
           <SpeakerButton
             :playing="playing"
@@ -275,7 +320,6 @@ onUnmounted(() => {
       </template>
 
       <template v-else-if="store.run.phase === 'finish'">
-        <div class="stamp-big"><AppIcon name="stamp" /></div>
         <div class="row">
           <GraphicButton
             v-if="store.next && store.run.kind === 'course'"
@@ -296,19 +340,13 @@ onUnmounted(() => {
             icon="home"
             size="lg"
             tone="card"
-            :pulse="blocked"
+            :attention="blocked"
             @click="router.push('/')"
           />
         </div>
       </template>
 
       <template v-else-if="store.question">
-        <div
-          v-if="lesson.island === 3 || lesson.island === 5"
-          class="reading pinyin"
-        >
-          {{ store.question.hull || store.question.target }}
-        </div>
         <SpeakerButton
           :playing="playing"
           :failed="failed"
@@ -323,9 +361,17 @@ onUnmounted(() => {
             class="answer"
             :aria-label="option"
             :disabled="!ready || busy"
-            :class="{ highlight: option === feedback, shake: option === wrong }"
+            :class="{
+              highlight: option === feedback,
+              shake: option === wrong,
+              'is-ready': ready && !busy,
+              'is-demo': option === demoing,
+            }"
             @click="answer(option)"
           >
+            <span v-if="option === demoing" class="pointing-hand" aria-hidden="true">
+              <AppIcon name="point" />
+            </span>
             <AnswerTile :value="option" :picture="lesson.island === 5" />
           </button>
         </div>

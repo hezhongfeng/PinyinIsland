@@ -48,5 +48,14 @@ defineProps<{ name: string }>()
       <path d="M9.5 18.5h5" />
       <path d="M10.5 21h3" />
     </g>
+    <g v-else-if="name === 'point'">
+      <path d="M12 21v-9" />
+      <path d="m6.5 15.5 5.5 6 5.5-6" />
+      <circle cx="12" cy="8" r="4.5" />
+    </g>
+    <g v-else-if="name === 'rewind'">
+      <path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7" />
+      <path d="M4 4.5v4.6h4.6" />
+    </g>
   </svg>
 </template>

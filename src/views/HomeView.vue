@@ -5,8 +5,8 @@ import { useVoyageStore } from '@/stores/voyage'
 import { useIslandPacks } from '@/composables/useIslandPacks'
 import { useDepart } from '@/composables/useDepart'
 import { useLongPress } from '@/composables/useLongPress'
-import AppIcon from '@/components/AppIcon.vue'
 import GraphicButton from '@/components/GraphicButton.vue'
+import HomeChart from '@/components/HomeChart.vue'
 import TurtleGuide from '@/components/TurtleGuide.vue'
 
 const store = useVoyageStore()
@@ -42,21 +42,7 @@ function go() {
   <main class="screen home">
     <div class="home-map">
       <span class="sun-disc" aria-hidden="true"></span>
-      <img
-        class="home-island"
-        :src="'/island-' + (current || 5) + '.jpg'"
-        alt=""
-        width="512"
-        height="512"
-      />
-      <span class="home-boat" aria-hidden="true"><AppIcon name="boat" /></span>
-    </div>
-    <div class="chain" aria-hidden="true">
-      <i
-        v-for="n in 5"
-        :key="n"
-        :class="{ done: done.has(n), now: n === current }"
-      ></i>
+      <HomeChart :done="[...done]" :current="current" />
     </div>
     <div class="dock">
       <button
@@ -81,7 +67,7 @@ function go() {
         icon="play"
         size="xl"
         tone="sun"
-        :pulse="blocked"
+        :attention="blocked"
         @click="go"
       />
     </div>
