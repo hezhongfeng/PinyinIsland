@@ -4,18 +4,24 @@ import { createHash } from 'node:crypto'
 const rel = (entry) =>
   entry.parentPath.replace(/^.*?dist/, '') + '/' + entry.name
 
+/**
+ * 首屏关键资源才进预缓存：安装后立即可用，不为用不到的资源付首访流量。
+ * 其余同源资源（靠岸图、海龟其余四态、拼音字体、512 图标）由 Service Worker
+ * 运行时缓存，浏览过一次即可断网复用；音轨与岛屿专属图片只进岛屿离线包。
+ */
+const critical = (path) =>
+  path === '/index.html' ||
+  path === '/manifest.webmanifest' ||
+  path === '/icon-192.png' ||
+  path.startsWith('/assets/') ||
+  path === '/art/home.jpg' ||
+  path === '/art/turtle-idle.jpg' ||
+  /^\/art\/islet-\d+\.jpg$/.test(path)
+
 const resources = (await readdir('dist', { recursive: true, withFileTypes: true }))
-  .filter((entry) => {
-    if (!entry.isFile()) return false
-    const path = rel(entry)
-    if (entry.name === 'sw.js') return false
-    if (path.startsWith('/audio/')) return false
-    // 岛屿专属图片只进岛屿离线包；外壳预缓存公共资源（首页海景、庆祝、海龟、岛屿小图）。
-    if (path.startsWith('/art/options/')) return false
-    if (/^\/art\/(island-\d+|night)\.jpg$/.test(path)) return false
-    return true
-  })
+  .filter((entry) => entry.isFile() && critical(rel(entry)))
   .map(rel)
+  .sort()
 
 const hash = createHash('sha256')
 for (const resource of resources) hash.update(await readFile('dist' + resource))

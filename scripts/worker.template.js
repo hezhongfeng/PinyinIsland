@@ -13,6 +13,29 @@ self.addEventListener('activate', (event) => {
     })(),
   )
 })
+/**
+ * 未命中缓存时取网络，并把完整的同源 200 响应写进外壳缓存，
+ * 这样靠岸图、海龟其余四态、拼音字体和 512 图标浏览过一次即可断网复用。
+ * 音轨与带 Range 的请求不写缓存：音轨由岛屿离线包负责，分段响应不能整体存。
+ */
+async function fromNetwork(request, key) {
+  const response = await fetch(request)
+  const cacheable =
+    response.ok &&
+    response.status === 200 &&
+    !request.headers.has('range') &&
+    !key.startsWith('/audio/') &&
+    key !== '/sw.js'
+  if (cacheable) {
+    try {
+      const cache = await caches.open(shell)
+      await cache.put(key, response.clone())
+    } catch {
+      // 配额不足或写入失败不影响本次响应。
+    }
+  }
+  return response
+}
 self.addEventListener('fetch', (event) => {
   const request = event.request
   const url = new URL(request.url)
@@ -21,7 +44,7 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const key = request.mode === 'navigate' ? '/index.html' : url.pathname
       const cached = await caches.match(key)
-      if (!cached) return fetch(request)
+      if (!cached) return fromNetwork(request, key)
       const range = request.headers.get('range')
       if (!range || !url.pathname.startsWith('/audio/')) return cached
       const match = /^bytes=(\d+)-(\d*)$/.exec(range)
