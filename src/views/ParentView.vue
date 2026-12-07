@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { islands, levels } from '@/data/course'
+import { islandArt } from '@/data/art'
 import { useVoyageStore } from '@/stores/voyage'
 import { useIslandPacks } from '@/composables/useIslandPacks'
 
@@ -35,9 +36,15 @@ const observations = computed(() => {
   return [...latest.entries()]
 })
 
+function state(id: string): 'done' | 'next' | 'locked' {
+  if (store.chart.completed.includes(id)) return 'done'
+  if (store.next?.id === id) return 'next'
+  return 'locked'
+}
 function status(id: string) {
-  if (store.chart.completed.includes(id)) return '已完成'
-  if (store.next?.id === id) return '可以开始'
+  const value = state(id)
+  if (value === 'done') return '已完成'
+  if (value === 'next') return '可以开始'
   return '未解锁'
 }
 function open(id: string) {
@@ -73,19 +80,30 @@ function toggleMode() {
       <h2>关卡</h2>
       <p>已完成的关卡可以重玩，重玩不会移动主线断点。</p>
       <div v-for="group in groups" :key="group.number" class="group">
-        <h3>
-          第{{ ['一', '二', '三', '四', '五'][group.number - 1] }}座岛 ·
-          {{ group.island.name }}
-        </h3>
+        <div class="group-head">
+          <img
+            class="island-thumb"
+            :src="islandArt(group.number)"
+            :alt="group.island.name"
+            width="48"
+            height="48"
+            loading="lazy"
+          />
+          <h3>
+            第{{ ['一', '二', '三', '四', '五'][group.number - 1] }}座岛 ·
+            {{ group.island.name }}
+          </h3>
+        </div>
         <button
           v-for="lesson in group.lessons"
           :key="lesson.id"
           type="button"
           class="lesson-row"
-          :disabled="
-            !store.chart.completed.includes(lesson.id) &&
-            store.next?.id !== lesson.id
-          "
+          :class="{
+            'is-done': state(lesson.id) === 'done',
+            'is-next': state(lesson.id) === 'next',
+          }"
+          :disabled="state(lesson.id) === 'locked'"
           @click="open(lesson.id)"
         >
           {{ lesson.id }}　{{ lesson.title }}
@@ -120,7 +138,7 @@ function toggleMode() {
 
     <section>
       <h2>离线岛屿</h2>
-      <p>先下载，再出航。离线也能听示范、做练习。</p>
+      <p>先下载，再出航。离线也能听示范、做练习、看插画。</p>
       <div v-for="(island, i) in islands" :key="i" class="lesson-row">
         <strong>{{ island.name }}</strong>
         <button

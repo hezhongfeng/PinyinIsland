@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { isletArt } from '@/data/art'
+import { islets } from '@/data/homeMap'
+import AppIcon from './AppIcon.vue'
 
 const props = defineProps<{
   /** 已完成的岛号。 */
@@ -8,78 +11,61 @@ const props = defineProps<{
   current: number
 }>()
 
-const islands = [1, 2, 3, 4, 5]
-
-/** 航线走之字形，五座岛分布在海图上（避开右上角的太阳）。 */
-const spots = [
-  { x: 56, y: 170 },
-  { x: 152, y: 136 },
-  { x: 246, y: 174 },
-  { x: 198, y: 92 },
-  { x: 88, y: 60 },
-]
-
 const route = computed(() =>
-  spots.map((s, i) => `${i === 0 ? 'M' : 'L'}${s.x} ${s.y}`).join(' '),
+  islets.map((s, i) => `${i === 0 ? 'M' : 'L'}${s.x} ${s.y}`).join(' '),
 )
 
-const boat = computed(() => {
-  const index = props.current ? props.current - 1 : spots.length - 1
-  return spots[index]!
-})
+/** 船停在当前岛旁；到家后停在终点岛。 */
+const boat = computed(() => islets[props.current ? props.current - 1 : islets.length - 1]!)
 
 const home = computed(() => props.current === 0)
+const last = islets[islets.length - 1]!
 </script>
 
 <template>
-  <svg
-    class="chart"
-    viewBox="0 0 300 220"
-    preserveAspectRatio="xMidYMid meet"
-    aria-hidden="true"
-  >
-    <!-- 航线 -->
-    <path class="chart-route" :d="route" />
-    <path
-      v-if="home"
-      class="chart-route chart-route-done"
-      :d="route"
-    />
+  <div class="chart" aria-hidden="true">
+    <svg class="chart-route" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path :d="route" />
+    </svg>
 
-    <!-- 五座岛：已完成的点亮，当前的高亮 -->
-    <g v-for="(spot, i) in spots" :key="i" :transform="`translate(${spot.x} ${spot.y})`">
-      <ellipse
-        class="chart-island"
-        :class="{
-          done: done.includes(i + 1),
-          now: current === i + 1,
-        }"
-        cx="0"
-        cy="0"
-        rx="30"
-        ry="19"
-      />
-      <path
-        v-if="done.includes(i + 1)"
-        class="chart-lamp"
-        d="M-6 4v-13h12v13z"
-      />
-    </g>
-
-    <!-- 船：停在当前岛下方的海面上，到家后停在终点 -->
-    <g
-      class="chart-boat"
-      :transform="`translate(${boat.x} ${boat.y + 30})`"
+    <div
+      v-for="spot in islets"
+      :key="spot.island"
+      class="chart-islet"
+      :class="{ done: done.includes(spot.island), now: current === spot.island }"
+      :style="{ left: spot.x + '%', top: spot.y + '%' }"
     >
-      <path d="M-13 0h26l-5 9h-16z" />
-      <path d="M0 0v-18" />
-      <path d="M0-17 10-3H0z" />
-    </g>
+      <img
+        :src="isletArt(spot.island)"
+        alt=""
+        width="160"
+        height="160"
+        loading="lazy"
+      />
+      <span v-if="done.includes(spot.island)" class="chart-lamp"></span>
+    </div>
 
-    <!-- 到家：终点亮起家门 -->
-    <g v-if="home" :transform="`translate(${spots[4]!.x} ${spots[4]!.y - 30})`">
-      <path class="chart-home" d="M-14 12V-2l14-11 14 11v14z" />
-      <rect class="chart-door" x="-5" y="2" width="10" height="10" rx="2" />
-    </g>
-  </svg>
+    <!-- 具象帆船：船身、桅杆、两面帆、旗与水线 -->
+    <svg
+      class="chart-boat"
+      viewBox="0 0 48 48"
+      :style="{ left: boat.x + '%', top: boat.y + '%' }"
+    >
+      <path class="chart-boat-wave" d="M4 45c4-3 8 3 12 0s8 3 12 0 8 3 12 0" />
+      <path class="chart-boat-hull" d="M6 33h36l-6 9H12z" />
+      <path class="chart-boat-mast" d="M24 33V7" />
+      <path class="chart-boat-sail" d="M25 10 38 30H25z" />
+      <path class="chart-boat-sail" d="M22 15 12 30h10z" />
+      <path class="chart-boat-flag" d="M24 6l8 3-8 3z" />
+    </svg>
+
+    <!-- 到家：终点岛上方亮起家门 -->
+    <span
+      v-if="home"
+      class="chart-home"
+      :style="{ left: last.x + '%', top: last.y + '%' }"
+    >
+      <AppIcon name="home" />
+    </span>
+  </div>
 </template>

@@ -40,8 +40,7 @@ function go() {
 </script>
 <template>
   <main class="screen home">
-    <div class="home-map">
-      <span class="sun-disc" aria-hidden="true"></span>
+    <div class="chart-area">
       <HomeChart :done="[...done]" :current="current" />
     </div>
     <div class="dock">
@@ -64,6 +63,7 @@ function go() {
       </button>
       <GraphicButton
         label="出发"
+        text="出发"
         icon="play"
         size="xl"
         tone="sun"

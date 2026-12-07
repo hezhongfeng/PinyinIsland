@@ -4,6 +4,8 @@ import AppIcon from './AppIcon.vue'
 withDefaults(
   defineProps<{
     label: string
+    /** 按钮上可见的汉字短词（2–4 字）；不传则只显示图标。 */
+    text?: string
     icon?: string
     size?: 'md' | 'lg' | 'xl'
     tone?: 'sun' | 'sea' | 'card'
@@ -16,7 +18,6 @@ withDefaults(
 )
 defineEmits<{ click: [] }>()
 </script>
-
 <template>
   <button
     type="button"
@@ -29,7 +30,10 @@ defineEmits<{ click: [] }>()
     :aria-label="label"
     @click="$emit('click')"
   >
-    <slot><AppIcon v-if="icon" :name="icon" /></slot>
-    <span v-if="attention" class="gbtn-badge" aria-hidden="true"></span>
+    <span class="gbtn-face">
+      <slot><AppIcon v-if="icon" :name="icon" /></slot>
+      <span v-if="attention" class="gbtn-badge" aria-hidden="true"></span>
+    </span>
+    <span v-if="text" class="gbtn-text" aria-hidden="true">{{ text }}</span>
   </button>
 </template>

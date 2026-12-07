@@ -232,6 +232,7 @@ onUnmounted(() => {
       <GraphicButton
         class="home-btn"
         label="回首页"
+        text="回家"
         icon="home"
         size="md"
         tone="card"
@@ -312,6 +313,7 @@ onUnmounted(() => {
           />
           <GraphicButton
             label="开始练习"
+            text="开始"
             icon="play"
             size="xl"
             @click="start"
@@ -324,6 +326,7 @@ onUnmounted(() => {
           <GraphicButton
             v-if="store.next && store.run.kind === 'course'"
             label="下一站"
+            text="下一站"
             icon="arrow"
             size="xl"
             @click="advance"
@@ -331,12 +334,14 @@ onUnmounted(() => {
           <GraphicButton
             v-else-if="store.run.kind === 'review'"
             label="继续"
+            text="继续"
             icon="arrow"
             size="xl"
             @click="finishReview"
           />
           <GraphicButton
             label="回首页"
+            text="回家"
             icon="home"
             size="lg"
             tone="card"

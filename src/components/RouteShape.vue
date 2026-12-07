@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+/**
+ * 四声轨迹：起点是一艘小船，终点是一枚箭头，
+ * 孩子能看出「从哪里出发、往高处还是低处走」。
+ */
 const props = defineProps<{ value: 'flat' | 'rise' | 'fall' | 'risefall' }>()
 
 const labels = {
@@ -17,7 +21,15 @@ const paths = {
   risefall: 'M14 18 50 46 86 18',
 } as const
 
-const startY = computed(() => ({ flat: 32, rise: 46, fall: 18, risefall: 18 })[props.value])
+/** 起点、终点与行进方向（度；0 为向右，负为向上）。 */
+const marks = {
+  flat: { sx: 14, sy: 32, ex: 86, ey: 32, deg: 0 },
+  rise: { sx: 14, sy: 46, ex: 86, ey: 18, deg: -38 },
+  fall: { sx: 14, sy: 18, ex: 86, ey: 46, deg: 38 },
+  risefall: { sx: 14, sy: 18, ex: 86, ey: 18, deg: -52 },
+} as const
+
+const mark = computed(() => marks[props.value])
 </script>
 <template>
   <svg
@@ -26,7 +38,14 @@ const startY = computed(() => ({ flat: 32, rise: 46, fall: 18, risefall: 18 })[p
     role="img"
     :aria-label="'四声轨迹 ' + labels[value]"
   >
-    <path :d="paths[value]" />
-    <circle cx="14" :cy="startY" r="5" />
+    <path class="route-trail" :d="paths[value]" />
+    <g :transform="`translate(${mark.sx} ${mark.sy}) rotate(${mark.deg})`">
+      <path class="route-boat-hull" d="M-9 3h18l-4 6h-10z" />
+      <path class="route-boat-mast" d="M0 3v-13" />
+      <path class="route-boat-sail" d="M1-9 9 1H1z" />
+    </g>
+    <g :transform="`translate(${mark.ex} ${mark.ey}) rotate(${mark.deg})`">
+      <path class="route-head" d="M-10-8 2 0-10 8z" />
+    </g>
   </svg>
 </template>

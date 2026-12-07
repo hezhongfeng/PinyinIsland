@@ -1,6 +1,7 @@
 import { ref } from 'vue'
 import { levels } from '@/data/course'
 import { clips, clipUrl } from '@/data/voiceClips'
+import { islandArtUrls } from '@/data/art'
 const ready = ref<number[]>([])
 const downloading = ref<number[]>([])
 const errors = ref<number[]>([])
@@ -21,6 +22,8 @@ function packUrls(island: number) {
     for (const line of lines)
       for (const clip of clips[line]!) urls.add(clipUrl(clip))
   }
+  // 场景图与选项图一并入包，断网时插画才完整。
+  for (const url of islandArtUrls(island)) urls.add(url)
   return [...urls].sort()
 }
 export async function refreshPacks() {

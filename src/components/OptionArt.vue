@@ -61,6 +61,14 @@ const swatch = computed(() => {
         rx="9"
         :transform="`rotate(${d.tilt} ${d.x} 66)`"
       />
+      <ellipse
+        class="art-nail"
+        :cx="d.x"
+        :cy="66 - d.h + 9"
+        rx="5"
+        ry="4"
+        :transform="`rotate(${d.tilt} ${d.x} 66)`"
+      />
     </g>
     <path
       v-if="fingers === 5"
