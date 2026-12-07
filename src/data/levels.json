@@ -1,0 +1,2183 @@
+[
+  {
+    "id": "1-1",
+    "title": "两盏小灯",
+    "island": 1,
+    "demo": "张开嘴，ā。嘴巴圆圆，ō。点贝壳，听一听。",
+    "instruction": "听一听，点亮灯塔。",
+    "finish": "船进港啦！",
+    "questions": [
+      {
+        "target": "ā",
+        "options": [
+          "a",
+          "o"
+        ],
+        "feedback": [
+          "ō",
+          "ā"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ō",
+        "options": [
+          "o",
+          "a"
+        ],
+        "feedback": [
+          "ā",
+          "ō"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ā",
+        "options": [
+          "a",
+          "o"
+        ],
+        "feedback": [
+          "ō",
+          "ā"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "1-2",
+    "title": "第二座码头",
+    "island": 1,
+    "demo": "听，ē。再听，ī。你也来叫一叫。",
+    "instruction": "听一听，点亮灯塔。",
+    "finish": "船进港啦！",
+    "questions": [
+      {
+        "target": "ē",
+        "options": [
+          "e",
+          "i"
+        ],
+        "feedback": [
+          "ī",
+          "ē"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ī",
+        "options": [
+          "i",
+          "e"
+        ],
+        "feedback": [
+          "ē",
+          "ī"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ē",
+        "options": [
+          "e",
+          "i"
+        ],
+        "feedback": [
+          "ī",
+          "ē"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "1-3",
+    "title": "圆圆的小嘴",
+    "island": 1,
+    "demo": "听，ū。再听，ǖ。看，两次嘴巴都圆圆的。",
+    "instruction": "听一听，点亮灯塔。",
+    "finish": "船进港啦！",
+    "questions": [
+      {
+        "target": "ū",
+        "options": [
+          "u",
+          "ü"
+        ],
+        "feedback": [
+          "ǖ",
+          "ū"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ǖ",
+        "options": [
+          "ü",
+          "u"
+        ],
+        "feedback": [
+          "ū",
+          "ǖ"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ǖ",
+        "options": [
+          "ü",
+          "u"
+        ],
+        "feedback": [
+          "ū",
+          "ǖ"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "1-4",
+    "title": "换个港口",
+    "island": 1,
+    "demo": "船转弯啦！听，ō。点一盏灯，让船跟过来。",
+    "instruction": "听一听，点亮灯塔。",
+    "finish": "船进港啦！",
+    "questions": [
+      {
+        "target": "ō",
+        "options": [
+          "o",
+          "a"
+        ],
+        "feedback": [
+          "ā",
+          "ō"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ī",
+        "options": [
+          "i",
+          "e"
+        ],
+        "feedback": [
+          "ē",
+          "ī"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ū",
+        "options": [
+          "u",
+          "ü"
+        ],
+        "feedback": [
+          "ǖ",
+          "ū"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "1-5",
+    "title": "送船入港",
+    "island": 1,
+    "demo": "听，ā。是这盏灯。下一盏，交给你。",
+    "instruction": "听一听，点亮灯塔。",
+    "finish": "船进港啦！",
+    "questions": [
+      {
+        "target": "ā",
+        "options": [
+          "a",
+          "e"
+        ],
+        "feedback": [
+          "ē",
+          "ā"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ē",
+        "options": [
+          "e",
+          "o"
+        ],
+        "feedback": [
+          "ō",
+          "ē"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ǖ",
+        "options": [
+          "ü",
+          "i"
+        ],
+        "feedback": [
+          "ī",
+          "ǖ"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "2-1",
+    "title": "海鸥起飞",
+    "island": 2,
+    "demo": "ā，平平地飞。á，往上飞。",
+    "instruction": "听一听，选飞行路线。",
+    "finish": "海鸥带我们靠岸啦！",
+    "questions": [
+      {
+        "target": "ā",
+        "options": [
+          "平",
+          "升"
+        ],
+        "feedback": [
+          "á",
+          "ā"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "á",
+        "options": [
+          "升",
+          "平"
+        ],
+        "feedback": [
+          "ā",
+          "á"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "á",
+        "options": [
+          "升",
+          "平"
+        ],
+        "feedback": [
+          "ā",
+          "á"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "2-2",
+    "title": "绕过浪尖",
+    "island": 2,
+    "demo": "ǎ，先往下，再往上。à，从高处往下飞。",
+    "instruction": "听一听，选飞行路线。",
+    "finish": "海鸥带我们靠岸啦！",
+    "questions": [
+      {
+        "target": "ǎ",
+        "options": [
+          "降再升",
+          "降"
+        ],
+        "feedback": [
+          "à",
+          "ǎ"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "à",
+        "options": [
+          "降",
+          "降再升"
+        ],
+        "feedback": [
+          "ǎ",
+          "à"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ǎ",
+        "options": [
+          "降再升",
+          "降"
+        ],
+        "feedback": [
+          "à",
+          "ǎ"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "2-3",
+    "title": "听风转弯",
+    "island": 2,
+    "demo": "á，一路向上。ǎ，先往下，再往上。",
+    "instruction": "听一听，选飞行路线。",
+    "finish": "海鸥带我们靠岸啦！",
+    "questions": [
+      {
+        "target": "á",
+        "options": [
+          "升",
+          "降再升"
+        ],
+        "feedback": [
+          "ǎ",
+          "á"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "à",
+        "options": [
+          "降",
+          "升"
+        ],
+        "feedback": [
+          "á",
+          "à"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ā",
+        "options": [
+          "平",
+          "降"
+        ],
+        "feedback": [
+          "à",
+          "ā"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "2-4",
+    "title": "小小航标",
+    "island": 2,
+    "demo": "ā、á、ǎ、à。看，每条路都能变成一个小记号。",
+    "instruction": "听一听，点航标。",
+    "finish": "海鸥带我们靠岸啦！",
+    "questions": [
+      {
+        "target": "ā",
+        "options": [
+          "ā",
+          "á"
+        ],
+        "feedback": [
+          "á",
+          "ā"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ǎ",
+        "options": [
+          "ǎ",
+          "à"
+        ],
+        "feedback": [
+          "à",
+          "ǎ"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "á",
+        "options": [
+          "á",
+          "ǎ"
+        ],
+        "feedback": [
+          "ǎ",
+          "á"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "2-5",
+    "title": "换片海面",
+    "island": 2,
+    "demo": "听，ó，往上走。ě，拐个弯。ì，往下走。",
+    "instruction": "听一听，点航标。",
+    "finish": "海鸥带我们靠岸啦！",
+    "questions": [
+      {
+        "target": "ó",
+        "options": [
+          "ó",
+          "ò"
+        ],
+        "feedback": [
+          "ò",
+          "ó"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ě",
+        "options": [
+          "ě",
+          "é"
+        ],
+        "feedback": [
+          "é",
+          "ě"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ì",
+        "options": [
+          "ì",
+          "ī"
+        ],
+        "feedback": [
+          "ī",
+          "ì"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "2-6",
+    "title": "最后三道浪",
+    "island": 2,
+    "demo": "听，ū。再听，ǘ、ǜ。小点点上面还有声调。",
+    "instruction": "听一听，点航标。",
+    "finish": "海鸥带我们靠岸啦！",
+    "questions": [
+      {
+        "target": "ū",
+        "options": [
+          "ū",
+          "ǔ"
+        ],
+        "feedback": [
+          "ǔ",
+          "ū"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ǘ",
+        "options": [
+          "ǘ",
+          "ǚ"
+        ],
+        "feedback": [
+          "ǚ",
+          "ǘ"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "ǜ",
+        "options": [
+          "ǜ",
+          "ǖ"
+        ],
+        "feedback": [
+          "ǖ",
+          "ǜ"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "3-1",
+    "title": "给船挂帆",
+    "island": 3,
+    "demo": "听，m，ā，mā。换一面帆，b，ā，bā。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "mā",
+        "options": [
+          "m",
+          "b"
+        ],
+        "feedback": [
+          "bā",
+          "mā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "bā",
+        "options": [
+          "b",
+          "m"
+        ],
+        "feedback": [
+          "mā",
+          "bā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "mā",
+        "options": [
+          "m",
+          "b"
+        ],
+        "feedback": [
+          "bā",
+          "mā"
+        ],
+        "hull": "ā"
+      }
+    ]
+  },
+  {
+    "id": "3-2",
+    "title": "风吹起来了",
+    "island": 3,
+    "demo": "听，p，á，pá。再听，f，á，fá。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "pá",
+        "options": [
+          "p",
+          "f"
+        ],
+        "feedback": [
+          "fá",
+          "pá"
+        ],
+        "hull": "á"
+      },
+      {
+        "target": "fá",
+        "options": [
+          "f",
+          "p"
+        ],
+        "feedback": [
+          "pá",
+          "fá"
+        ],
+        "hull": "á"
+      },
+      {
+        "target": "pà",
+        "options": [
+          "p",
+          "f"
+        ],
+        "feedback": [
+          "fà",
+          "pà"
+        ],
+        "hull": "à"
+      }
+    ]
+  },
+  {
+    "id": "3-3",
+    "title": "帆换位置啦",
+    "island": 3,
+    "demo": "听，bō、mō。船没换，开头的声音换了。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "bō",
+        "options": [
+          "b",
+          "p"
+        ],
+        "feedback": [
+          "pō",
+          "bō"
+        ],
+        "hull": "ō"
+      },
+      {
+        "target": "mō",
+        "options": [
+          "m",
+          "b"
+        ],
+        "feedback": [
+          "bō",
+          "mō"
+        ],
+        "hull": "ō"
+      },
+      {
+        "target": "fā",
+        "options": [
+          "f",
+          "p"
+        ],
+        "feedback": [
+          "pā",
+          "fā"
+        ],
+        "hull": "ā"
+      }
+    ]
+  },
+  {
+    "id": "3-4",
+    "title": "木桥开门",
+    "island": 3,
+    "demo": "听，d，ǎ，dǎ。换成 t，tǎ。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "dǎ",
+        "options": [
+          "d",
+          "t"
+        ],
+        "feedback": [
+          "tǎ",
+          "dǎ"
+        ],
+        "hull": "ǎ"
+      },
+      {
+        "target": "tǎ",
+        "options": [
+          "t",
+          "d"
+        ],
+        "feedback": [
+          "dǎ",
+          "tǎ"
+        ],
+        "hull": "ǎ"
+      },
+      {
+        "target": "dù",
+        "options": [
+          "d",
+          "t"
+        ],
+        "feedback": [
+          "tù",
+          "dù"
+        ],
+        "hull": "ù"
+      }
+    ]
+  },
+  {
+    "id": "3-5",
+    "title": "两艘邻船",
+    "island": 3,
+    "demo": "听，ná、lá。再听，nǚ、lǚ。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "ná",
+        "options": [
+          "n",
+          "l"
+        ],
+        "feedback": [
+          "lá",
+          "ná"
+        ],
+        "hull": "á"
+      },
+      {
+        "target": "lí",
+        "options": [
+          "l",
+          "n"
+        ],
+        "feedback": [
+          "ní",
+          "lí"
+        ],
+        "hull": "í"
+      },
+      {
+        "target": "nǚ",
+        "options": [
+          "n",
+          "l"
+        ],
+        "feedback": [
+          "lǚ",
+          "nǚ"
+        ],
+        "hull": "ǚ"
+      }
+    ]
+  },
+  {
+    "id": "3-6",
+    "title": "穿过石门",
+    "island": 3,
+    "demo": "听，g，ē，gē。换成 k，kē。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "gē",
+        "options": [
+          "g",
+          "k"
+        ],
+        "feedback": [
+          "kē",
+          "gē"
+        ],
+        "hull": "ē"
+      },
+      {
+        "target": "kē",
+        "options": [
+          "k",
+          "g"
+        ],
+        "feedback": [
+          "gē",
+          "kē"
+        ],
+        "hull": "ē"
+      },
+      {
+        "target": "kǔ",
+        "options": [
+          "k",
+          "g"
+        ],
+        "feedback": [
+          "gǔ",
+          "kǔ"
+        ],
+        "hull": "ǔ"
+      }
+    ]
+  },
+  {
+    "id": "3-7",
+    "title": "山口来风",
+    "island": 3,
+    "demo": "听，h，ú，hú。再听，g，ǔ，gǔ。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "hú",
+        "options": [
+          "h",
+          "f"
+        ],
+        "feedback": [
+          "fú",
+          "hú"
+        ],
+        "hull": "ú"
+      },
+      {
+        "target": "gǔ",
+        "options": [
+          "g",
+          "h"
+        ],
+        "feedback": [
+          "hǔ",
+          "gǔ"
+        ],
+        "hull": "ǔ"
+      },
+      {
+        "target": "hè",
+        "options": [
+          "h",
+          "k"
+        ],
+        "feedback": [
+          "kè",
+          "hè"
+        ],
+        "hull": "è"
+      }
+    ]
+  },
+  {
+    "id": "3-8",
+    "title": "小桅杆",
+    "island": 3,
+    "demo": "听，j，ī，jī。换成 q，qī。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "jī",
+        "options": [
+          "j",
+          "q"
+        ],
+        "feedback": [
+          "qī",
+          "jī"
+        ],
+        "hull": "ī"
+      },
+      {
+        "target": "qí",
+        "options": [
+          "q",
+          "j"
+        ],
+        "feedback": [
+          "jí",
+          "qí"
+        ],
+        "hull": "í"
+      },
+      {
+        "target": "jǐ",
+        "options": [
+          "j",
+          "q"
+        ],
+        "feedback": [
+          "qǐ",
+          "jǐ"
+        ],
+        "hull": "ǐ"
+      }
+    ]
+  },
+  {
+    "id": "3-9",
+    "title": "新来的小帆",
+    "island": 3,
+    "demo": "听，x，ī，xī。再听，j，ī，jī。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "xī",
+        "options": [
+          "x",
+          "j"
+        ],
+        "feedback": [
+          "jī",
+          "xī"
+        ],
+        "hull": "ī"
+      },
+      {
+        "target": "qǐ",
+        "options": [
+          "q",
+          "x"
+        ],
+        "feedback": [
+          "xǐ",
+          "qǐ"
+        ],
+        "hull": "ǐ"
+      },
+      {
+        "target": "xì",
+        "options": [
+          "x",
+          "j"
+        ],
+        "feedback": [
+          "jì",
+          "xì"
+        ],
+        "hull": "ì"
+      }
+    ]
+  },
+  {
+    "id": "3-10",
+    "title": "藏起两点",
+    "island": 3,
+    "demo": "看，q 碰到 ǚ，两点收起来。听，qǔ。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "jū",
+        "options": [
+          "j",
+          "q"
+        ],
+        "feedback": [
+          "qū",
+          "jū"
+        ],
+        "hull": "ǖ"
+      },
+      {
+        "target": "qǔ",
+        "options": [
+          "q",
+          "x"
+        ],
+        "feedback": [
+          "xǔ",
+          "qǔ"
+        ],
+        "hull": "ǚ"
+      },
+      {
+        "target": "xū",
+        "options": [
+          "x",
+          "j"
+        ],
+        "feedback": [
+          "jū",
+          "xū"
+        ],
+        "hull": "ǖ"
+      }
+    ]
+  },
+  {
+    "id": "3-11",
+    "title": "两面窄帆",
+    "island": 3,
+    "demo": "听，z，ā，zā。再听，c，ā，cā。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "zā",
+        "options": [
+          "z",
+          "c"
+        ],
+        "feedback": [
+          "cā",
+          "zā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "cā",
+        "options": [
+          "c",
+          "z"
+        ],
+        "feedback": [
+          "zā",
+          "cā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "cū",
+        "options": [
+          "c",
+          "z"
+        ],
+        "feedback": [
+          "zū",
+          "cū"
+        ],
+        "hull": "ū"
+      }
+    ]
+  },
+  {
+    "id": "3-12",
+    "title": "弯弯的小帆",
+    "island": 3,
+    "demo": "听，s，ù，sù。换成 c，cù。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "sù",
+        "options": [
+          "s",
+          "c"
+        ],
+        "feedback": [
+          "cù",
+          "sù"
+        ],
+        "hull": "ù"
+      },
+      {
+        "target": "zū",
+        "options": [
+          "z",
+          "s"
+        ],
+        "feedback": [
+          "sū",
+          "zū"
+        ],
+        "hull": "ū"
+      },
+      {
+        "target": "sè",
+        "options": [
+          "s",
+          "z"
+        ],
+        "feedback": [
+          "zè",
+          "sè"
+        ],
+        "hull": "è"
+      }
+    ]
+  },
+  {
+    "id": "3-13",
+    "title": "双字母船帆",
+    "island": 3,
+    "demo": "看，zh 写在一面帆上。听，zhā。换一面，chā。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "zhā",
+        "options": [
+          "zh",
+          "ch"
+        ],
+        "feedback": [
+          "chā",
+          "zhā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "chá",
+        "options": [
+          "ch",
+          "zh"
+        ],
+        "feedback": [
+          "zhá",
+          "chá"
+        ],
+        "hull": "á"
+      },
+      {
+        "target": "zhù",
+        "options": [
+          "zh",
+          "ch"
+        ],
+        "feedback": [
+          "chù",
+          "zhù"
+        ],
+        "hull": "ù"
+      }
+    ]
+  },
+  {
+    "id": "3-14",
+    "title": "绕过礁石",
+    "island": 3,
+    "demo": "听，sh，ù，shù。再听，r，è，rè。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "shù",
+        "options": [
+          "sh",
+          "r"
+        ],
+        "feedback": [
+          "rù",
+          "shù"
+        ],
+        "hull": "ù"
+      },
+      {
+        "target": "rè",
+        "options": [
+          "r",
+          "sh"
+        ],
+        "feedback": [
+          "shè",
+          "rè"
+        ],
+        "hull": "è"
+      },
+      {
+        "target": "rú",
+        "options": [
+          "r",
+          "sh"
+        ],
+        "feedback": [
+          "shú",
+          "rú"
+        ],
+        "hull": "ú"
+      }
+    ]
+  },
+  {
+    "id": "3-15",
+    "title": "听开头",
+    "island": 3,
+    "demo": "听，zā、zhā。再听一次，zā。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "zā",
+        "options": [
+          "z",
+          "zh"
+        ],
+        "feedback": [
+          "zhā",
+          "zā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "chā",
+        "options": [
+          "ch",
+          "c"
+        ],
+        "feedback": [
+          "cā",
+          "chā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "sù",
+        "options": [
+          "s",
+          "sh"
+        ],
+        "feedback": [
+          "shù",
+          "sù"
+        ],
+        "hull": "ù"
+      }
+    ]
+  },
+  {
+    "id": "3-16",
+    "title": "驶出风帆港",
+    "island": 3,
+    "demo": "听，yā、wā。看，开头可以这样写。",
+    "instruction": "听一听，给小船选帆。",
+    "finish": "小船过桥啦！",
+    "questions": [
+      {
+        "target": "yā",
+        "options": [
+          "y",
+          "w"
+        ],
+        "feedback": [
+          "wā",
+          "yā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "wā",
+        "options": [
+          "w",
+          "y"
+        ],
+        "feedback": [
+          "yā",
+          "wā"
+        ],
+        "hull": "ā"
+      },
+      {
+        "target": "yá",
+        "options": [
+          "y",
+          "w"
+        ],
+        "feedback": [
+          "wá",
+          "yá"
+        ],
+        "hull": "á"
+      }
+    ]
+  },
+  {
+    "id": "4-1",
+    "title": "第一封海岛信",
+    "island": 4,
+    "demo": "听，āi、āo。两座码头叫 bāi、bāo。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "bāo",
+        "options": [
+          "bāo",
+          "bāi"
+        ],
+        "feedback": [
+          "bāi",
+          "bāo"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "bái",
+        "options": [
+          "bái",
+          "báo"
+        ],
+        "feedback": [
+          "báo",
+          "bái"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "dāo",
+        "options": [
+          "dāo",
+          "dāi"
+        ],
+        "feedback": [
+          "dāi",
+          "dāo"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-2",
+    "title": "听远处的回声",
+    "island": 4,
+    "demo": "听，ēi、ōu。再听，bēi、kǒu。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "bēi",
+        "options": [
+          "bēi",
+          "bāo"
+        ],
+        "feedback": [
+          "bāo",
+          "bēi"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "kǒu",
+        "options": [
+          "kǒu",
+          "kǎo"
+        ],
+        "feedback": [
+          "kǎo",
+          "kǒu"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "léi",
+        "options": [
+          "léi",
+          "lóu"
+        ],
+        "feedback": [
+          "lóu",
+          "léi"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-3",
+    "title": "两点的码头",
+    "island": 4,
+    "demo": "听，iē、üē。再听，liè、lüè。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "diē",
+        "options": [
+          "diē",
+          "dāi"
+        ],
+        "feedback": [
+          "dāi",
+          "diē"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "lüè",
+        "options": [
+          "lüè",
+          "liè"
+        ],
+        "feedback": [
+          "liè",
+          "lüè"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "liè",
+        "options": [
+          "liè",
+          "lüè"
+        ],
+        "feedback": [
+          "lüè",
+          "liè"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-4",
+    "title": "短短的地址",
+    "island": 4,
+    "demo": "听，liú、duī。看看它们在牌子上怎么写。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "liú",
+        "options": [
+          "liú",
+          "lóu"
+        ],
+        "feedback": [
+          "lóu",
+          "liú"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "duī",
+        "options": [
+          "duī",
+          "dī"
+        ],
+        "feedback": [
+          "dī",
+          "duī"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "jiǔ",
+        "options": [
+          "jiǔ",
+          "jiě"
+        ],
+        "feedback": [
+          "jiě",
+          "jiǔ"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-5",
+    "title": "卷舌湾",
+    "island": 4,
+    "demo": "听，ě、ěr。再听，èr。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "ěr",
+        "options": [
+          "ěr",
+          "ě"
+        ],
+        "feedback": [
+          "ě",
+          "ěr"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "è",
+        "options": [
+          "è",
+          "èr"
+        ],
+        "feedback": [
+          "èr",
+          "è"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "èr",
+        "options": [
+          "èr",
+          "è"
+        ],
+        "feedback": [
+          "è",
+          "èr"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-6",
+    "title": "木门码头",
+    "island": 4,
+    "demo": "听，ān、ēn。再听，bān、bēn。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "bān",
+        "options": [
+          "bān",
+          "bēn"
+        ],
+        "feedback": [
+          "bēn",
+          "bān"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "běn",
+        "options": [
+          "běn",
+          "bǎn"
+        ],
+        "feedback": [
+          "bǎn",
+          "běn"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "mén",
+        "options": [
+          "mén",
+          "mán"
+        ],
+        "feedback": [
+          "mán",
+          "mén"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-7",
+    "title": "两条近水道",
+    "island": 4,
+    "demo": "听，īn、ǖn。再听，jīn、jūn。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "jīn",
+        "options": [
+          "jīn",
+          "jūn"
+        ],
+        "feedback": [
+          "jūn",
+          "jīn"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "qún",
+        "options": [
+          "qún",
+          "qín"
+        ],
+        "feedback": [
+          "qín",
+          "qún"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "xīn",
+        "options": [
+          "xīn",
+          "xūn"
+        ],
+        "feedback": [
+          "xūn",
+          "xīn"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-8",
+    "title": "绕过沙墩",
+    "island": 4,
+    "demo": "听，dūn。看，这张牌的后面写着 un。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "dūn",
+        "options": [
+          "dūn",
+          "dān"
+        ],
+        "feedback": [
+          "dān",
+          "dūn"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "tún",
+        "options": [
+          "tún",
+          "tán"
+        ],
+        "feedback": [
+          "tán",
+          "tún"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "lún",
+        "options": [
+          "lún",
+          "lín"
+        ],
+        "feedback": [
+          "lín",
+          "lún"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-9",
+    "title": "穿过长水道",
+    "island": 4,
+    "demo": "听，ān、āng。再听，ēn、ēng。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "bāng",
+        "options": [
+          "bāng",
+          "bān"
+        ],
+        "feedback": [
+          "bān",
+          "bāng"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "fēng",
+        "options": [
+          "fēng",
+          "fēn"
+        ],
+        "feedback": [
+          "fēn",
+          "fēng"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "máng",
+        "options": [
+          "máng",
+          "mán"
+        ],
+        "feedback": [
+          "mán",
+          "máng"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-10",
+    "title": "冰船和铜铃",
+    "island": 4,
+    "demo": "听，īng、ōng。再听，bīng、dōng。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "bīng",
+        "options": [
+          "bīng",
+          "bīn"
+        ],
+        "feedback": [
+          "bīn",
+          "bīng"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "dōng",
+        "options": [
+          "dōng",
+          "dēng"
+        ],
+        "feedback": [
+          "dēng",
+          "dōng"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "tíng",
+        "options": [
+          "tíng",
+          "tóng"
+        ],
+        "feedback": [
+          "tóng",
+          "tíng"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-11",
+    "title": "三段小栈桥",
+    "island": 4,
+    "demo": "听，g、u、ā，guā。还有 h、u、ā，huā；j、i、ā，jiā。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "guā",
+        "options": [
+          "guā",
+          "gā"
+        ],
+        "feedback": [
+          "gā",
+          "guā"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "huā",
+        "options": [
+          "huā",
+          "hā"
+        ],
+        "feedback": [
+          "hā",
+          "huā"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "jiā",
+        "options": [
+          "jiā",
+          "jī"
+        ],
+        "feedback": [
+          "jī",
+          "jiā"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "4-12",
+    "title": "最后一袋信",
+    "island": 4,
+    "demo": "听，lín、líng。听清最后的声音再送信。",
+    "instruction": "听一听，把信送到码头。",
+    "finish": "信送到啦！",
+    "questions": [
+      {
+        "target": "pái",
+        "options": [
+          "pái",
+          "páo"
+        ],
+        "feedback": [
+          "páo",
+          "pái"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "lín",
+        "options": [
+          "lín",
+          "líng"
+        ],
+        "feedback": [
+          "líng",
+          "lín"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "cháng",
+        "options": [
+          "cháng",
+          "chán"
+        ],
+        "feedback": [
+          "chán",
+          "cháng"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-1",
+    "title": "第一块路牌",
+    "island": 5,
+    "demo": "mǎ，马。lù，鹿。bāo，包。看看路牌，找找它。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "mǎ",
+        "options": [
+          "马",
+          "鹿"
+        ],
+        "feedback": [
+          "mǎ，马。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "lù",
+        "options": [
+          "鹿",
+          "马"
+        ],
+        "feedback": [
+          "lù，鹿。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "bāo",
+        "options": [
+          "包",
+          "杯"
+        ],
+        "feedback": [
+          "bāo，包。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-2",
+    "title": "数一数，找一找",
+    "island": 5,
+    "demo": "yī，一。wǔ，五。yú，鱼。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "yī",
+        "options": [
+          "一根手指",
+          "五根手指"
+        ],
+        "feedback": [
+          "yī，一。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "wǔ",
+        "options": [
+          "五根手指",
+          "一根手指"
+        ],
+        "feedback": [
+          "wǔ，五。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yú",
+        "options": [
+          "鱼",
+          "马"
+        ],
+        "feedback": [
+          "yú，鱼。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-3",
+    "title": "文具小屋",
+    "island": 5,
+    "demo": "zhǐ，纸。chǐ，尺。chī，吃。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "zhǐ",
+        "options": [
+          "纸",
+          "尺"
+        ],
+        "feedback": [
+          "zhǐ，纸。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "chǐ",
+        "options": [
+          "尺",
+          "纸"
+        ],
+        "feedback": [
+          "chǐ，尺。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "chī",
+        "options": [
+          "吃饭",
+          "洗手"
+        ],
+        "feedback": [
+          "chī，吃。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-4",
+    "title": "太阳出来了",
+    "island": 5,
+    "demo": "shí，十。rì，日，就是太阳。shī，狮子。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "shí",
+        "options": [
+          "十颗珠子",
+          "一颗珠子"
+        ],
+        "feedback": [
+          "shí，十。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "rì",
+        "options": [
+          "太阳",
+          "月亮"
+        ],
+        "feedback": [
+          "rì，日，就是太阳。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "shī",
+        "options": [
+          "狮子",
+          "鱼"
+        ],
+        "feedback": [
+          "shī，狮子。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-5",
+    "title": "花园小路",
+    "island": 5,
+    "demo": "zǐ，紫。cì，刺。sì，四。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "zǐ",
+        "options": [
+          "紫色色块",
+          "绿色色块"
+        ],
+        "feedback": [
+          "zǐ，紫色。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "cì",
+        "options": [
+          "仙人掌的一根刺",
+          "一片叶"
+        ],
+        "feedback": [
+          "cì，刺。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "sì",
+        "options": [
+          "四根手指",
+          "五根手指"
+        ],
+        "feedback": [
+          "sì，四。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-6",
+    "title": "树梢的月亮",
+    "island": 5,
+    "demo": "yè，叶。yuè，月。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "yè",
+        "options": [
+          "叶子",
+          "花朵"
+        ],
+        "feedback": [
+          "yè，叶子。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yuè",
+        "options": [
+          "月亮",
+          "太阳"
+        ],
+        "feedback": [
+          "yuè，月亮。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yè",
+        "options": [
+          "叶子",
+          "果实"
+        ],
+        "feedback": [
+          "yè，叶子。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-7",
+    "title": "圆圆的印章",
+    "island": 5,
+    "demo": "yuán，圆。yìn，印。看，小手印一下。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "yuán",
+        "options": [
+          "圆形",
+          "方形"
+        ],
+        "feedback": [
+          "yuán，圆。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yìn",
+        "options": [
+          "盖印章",
+          "撕纸"
+        ],
+        "feedback": [
+          "yìn，印一下。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yuán",
+        "options": [
+          "圆形",
+          "三角形"
+        ],
+        "feedback": [
+          "yuán，圆。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-8",
+    "title": "云上的客人",
+    "island": 5,
+    "demo": "yún，云。yīng，鹰。",
+    "instruction": "看看路牌，点一幅图。",
+    "finish": "窗户亮起来啦！",
+    "questions": [
+      {
+        "target": "yún",
+        "options": [
+          "云朵",
+          "雨滴"
+        ],
+        "feedback": [
+          "yún，云。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yīng",
+        "options": [
+          "鹰",
+          "鱼"
+        ],
+        "feedback": [
+          "yīng，鹰。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yún",
+        "options": [
+          "云朵",
+          "星星"
+        ],
+        "feedback": [
+          "yún，云。"
+        ],
+        "hull": ""
+      }
+    ]
+  },
+  {
+    "id": "5-9",
+    "title": "点亮家门",
+    "island": 5,
+    "demo": "听，ch、u、án，chuán。船。我们一起走完最后一段路。",
+    "instruction": "看看路牌，点亮一座塔。",
+    "finish": "到家啦！谢谢你送我回家。",
+    "questions": [
+      {
+        "target": "mǎ",
+        "options": [
+          "马",
+          "鱼"
+        ],
+        "feedback": [
+          "mǎ，马。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "chuán",
+        "options": [
+          "船",
+          "车"
+        ],
+        "feedback": [
+          "chuán，船。"
+        ],
+        "hull": ""
+      },
+      {
+        "target": "yuè",
+        "options": [
+          "月亮",
+          "太阳"
+        ],
+        "feedback": [
+          "yuè，月亮。"
+        ],
+        "hull": ""
+      }
+    ]
+  }
+]
