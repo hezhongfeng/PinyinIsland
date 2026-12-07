@@ -4,7 +4,12 @@
 
 当前题库位于 `src/data/levels.json`，本地音轨索引位于 `src/data/audio.json`。更新现行题目时，同步修改[逐关上屏与录音稿](screen-content.md)。单元测试逐题比对两项选项及顺序，并检查题音、指令与提示音轨是否齐全。
 
-音轨由 `node scripts/build-audio.mjs` 生成：把拼音 token 换成同音汉字后用系统中文语音 Tingting 合成，统一峰值、加首尾留白、编码为 22.05kHz 单声道 AAC（48kbps），每句一条音轨。直接朗读拼音会被当字母念，所以不要绕过这张对照表。`á`、`ǎ`、`à` 缺少单音字，含它们的 10 条保留原音轨；改动音轨后需在真机上试听声调与易混音，再让孩子试玩。
+音轨由 `node scripts/build-audio.mjs` 生成，有两个后端：
+
+- `--provider=local`（默认）：把拼音换成同音汉字后交给系统中文语音 Tingting，离线可用。`á`、`ǎ`、`à` 没有单音字，含它们的 10 条会保留原音轨。
+- `--provider=baidu`：百度短文本在线合成，把每个拼音包成 `<phoneme py="a2">`，声调由数字决定，所有条目都能正确表达。需要 `BAIDU_API_KEY` / `BAIDU_SECRET_KEY`（见 `.env.example`），免费额度 2 QPS，脚本按 600ms 间隔串行合成。
+
+两个后端共用 `scripts/pinyin.mjs` 的对照表，产物统一为单声道 AAC（48kbps）、峰值 0.89、带 30/60ms 首尾留白。直接朗读拼音会被当字母念，不要绕过这张表。改动音轨后需在真机上试听声调与易混音，再让孩子试玩。
 
 ## 进度与复习
 
