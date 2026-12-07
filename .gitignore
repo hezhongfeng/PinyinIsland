@@ -158,3 +158,13 @@ vite.config.ts.timestamp-*
 
 # 生成的原始插画（压缩后的产物在 public/art）
 generated-images/
+
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon\r
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
