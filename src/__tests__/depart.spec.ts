@@ -4,7 +4,12 @@ import { useVoyageStore } from '@/stores/voyage'
 import { useDepart } from '@/composables/useDepart'
 import { useIslandPacks } from '@/composables/useIslandPacks'
 
-const today = () => new Date().toLocaleDateString('en-CA')
+const today = () => {
+  const d = new Date()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${m}-${day}`
+}
 
 function finishLevel(game: ReturnType<typeof useVoyageStore>) {
   if (!game.run) game.begin('1-1')

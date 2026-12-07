@@ -7,7 +7,9 @@ export type DepartResult = 'review' | 'level' | 'blocked'
 export function useDepart() {
   const store = useVoyageStore()
   const { ready } = useIslandPacks()
-  const today = () => new Date().toLocaleDateString('en-CA')
+  const dayKey = (date = new Date()) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  const today = () => dayKey()
   const available = () => (navigator.onLine ? [1, 2, 3, 4, 5] : ready.value)
   const pending = computed(
     () => Boolean(store.chart.run && store.chart.run.phase !== 'finish'),
