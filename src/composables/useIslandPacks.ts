@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { levels } from '@/data/course'
+import { levels, readingInstruction } from '@/data/course'
 import { clips, clipUrl } from '@/data/voiceClips'
 import { islandArtUrls } from '@/data/art'
 const ready = ref<number[]>([])
@@ -18,7 +18,11 @@ function packUrls(island: number) {
       '再看看这块路牌。',
       '我们一起送小船回家吧！',
     ]
-    for (const q of l.questions) lines.push(q.target, ...q.feedback)
+    for (const q of l.questions) {
+      lines.push(q.target, ...q.feedback)
+      if (q.reading) lines.push(readingInstruction)
+      if (q.example) lines.push(q.example.line)
+    }
     for (const line of lines)
       for (const clip of clips[line]!) urls.add(clipUrl(clip))
   }

@@ -2,13 +2,14 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useVoyageStore } from '@/stores/voyage'
-import { learningTarget } from '@/data/course'
+import { flightDemo, isReading, learningTarget, readingInstruction } from '@/data/course'
 import { useVoice } from '@/composables/useVoice'
 import { useDepart } from '@/composables/useDepart'
 import AppIcon from '@/components/AppIcon.vue'
 import AnswerTile from '@/components/AnswerTile.vue'
 import GraphicButton from '@/components/GraphicButton.vue'
 import LessonScene from '@/components/LessonScene.vue'
+import RouteShape from '@/components/RouteShape.vue'
 import SpeakerButton from '@/components/SpeakerButton.vue'
 import TurtleGuide from '@/components/TurtleGuide.vue'
 
@@ -22,6 +23,7 @@ const busy = ref(false)
 const feedback = ref('')
 const wrong = ref('')
 const reward = ref('')
+const rewardPicture = ref('')
 const direction = ref('')
 const blocked = ref(false)
 /** 正在演示正确操作：值为正确项，指向标记与按下态都挂在这一项上。 */
@@ -35,6 +37,31 @@ let demoTimer: number | undefined
 let rewindTimer: number | undefined
 
 const lesson = computed(() => held.value ?? store.level)
+const reading = computed(() => !!store.level && !!store.question && isReading(store.level, store.question))
+const example = computed(() =>
+  store.run?.phase === 'quiz' && store.run.kind !== 'review' && !store.run.exampleSeen
+    ? store.question?.example : undefined,
+)
+const showingExample = ref(false)
+const flying = ref(-1)
+let demoSequence = 0
+
+async function opening(...intro: string[]) {
+  const sequence = ++demoSequence
+  if (!lesson.value) return
+  if (lesson.value.id !== '2-1') {
+    await speak(...intro, lesson.value.demo)
+    return
+  }
+  for (const [index, line] of flightDemo.entries()) {
+    flying.value = index
+    const finished = await speak(line)
+    if (sequence !== demoSequence || !active) return
+    if (!finished) break
+  }
+  flying.value = -1
+}
+
 const options = computed(() =>
   store.run?.flipped
     ? store.question?.options.slice().reverse()
@@ -42,7 +69,7 @@ const options = computed(() =>
 )
 const demoSamples = computed(() =>
   (lesson.value?.questions ?? []).filter(
-    (q, i, items) => items.findIndex((other) => other.target === q.target) === i,
+    (q, i, items) => !q.reading && items.findIndex((other) => other.target === q.target) === i,
   ),
 )
 const demoIndex = ref(0)
@@ -63,23 +90,36 @@ async function sample(index: number) {
   const current = lesson.value
   const question = demoSamples.value[index]
   if (!question || !current) return
+  const sequence = ++demoSequence
+  if (current.id === '2-1') flying.value = index
   if (await speak(question.target)) store.heard(learningTarget(current, question))
+  if (sequence === demoSequence) flying.value = -1
 }
 
 async function prompt(full = false) {
   if (!store.level || !store.question) return
   ready.value = false
+  const model = example.value
+  if (model) {
+    showingExample.value = true
+    const finished = await speak(model.line)
+    if (!active || !finished) return
+    store.run!.exampleSeen = true
+    showingExample.value = false
+  }
   const lines =
-    store.level.island === 5
-      ? [store.level.instruction]
+    reading.value
+      ? [store.question.reading ? readingInstruction : store.level.instruction]
       : [...(full ? [store.level.instruction] : []), store.question.target]
   const target = learningTarget(store.level, store.question)
   ready.value = await speak(...lines)
-  if (ready.value && store.level?.island !== 5) store.heard(target)
+  if (ready.value && !reading.value) store.heard(target)
 }
 
 function start() {
   if (!store.run) return
+  demoSequence++
+  flying.value = -1
   store.run.phase = 'quiz'
   void prompt(true)
 }
@@ -96,7 +136,7 @@ function demonstrate() {
 }
 
 async function hint(miss: boolean) {
-  if (!store.run || !store.question || !store.level) return
+  if (busy.value || !ready.value || !store.run || !store.question || !store.level) return
   store.markHelp(miss)
   busy.value = true
   if (miss) {
@@ -106,11 +146,11 @@ async function hint(miss: boolean) {
     }, 500)
   }
   const firstImageMiss =
-    store.level.island === 5 && miss && store.run.mistakes === 1
+    reading.value && miss && store.run.mistakes === 1
   const seq = firstImageMiss
     ? ['再看看这块路牌。']
     : [...store.question.feedback, '再选一次。']
-  if (firstImageMiss || store.level.island === 5) {
+  if (reading.value) {
     if (!firstImageMiss) feedback.value = store.question.options[0]!
     await speak(...seq)
   } else {
@@ -123,7 +163,7 @@ async function hint(miss: boolean) {
   }
   feedback.value = ''
   // 第二次及以后选错：光靠语音「再选一次」孩子不知道点哪，演示一次正确操作。
-  if (miss && store.run.mistakes >= 2 && active) demonstrate()
+  if (active && ((!miss && reading.value) || (miss && store.run.mistakes >= 2))) demonstrate()
   busy.value = false
 }
 
@@ -135,6 +175,7 @@ async function answer(value: string) {
   }
   reward.value = store.question.target
   direction.value = store.question.options[0]!
+  rewardPicture.value = reading.value ? direction.value : ''
   held.value = store.level
   const target = store.question.target
   busy.value = true
@@ -168,7 +209,7 @@ function advance() {
   }
   blocked.value = false
   demoIndex.value = 0
-  void speak(store.level!.demo)
+  void opening()
 }
 
 async function finishReview() {
@@ -183,7 +224,7 @@ async function finishReview() {
   }
   blocked.value = false
   demoIndex.value = 0
-  if (store.run?.phase === 'demo') await speak(store.level!.demo)
+  if (store.run?.phase === 'demo') await opening()
   else if (store.run?.phase === 'quiz') await prompt(true)
 }
 
@@ -203,10 +244,7 @@ onMounted(async () => {
   }
   if (store.run.phase === 'demo') {
     const first = store.level.id === '1-1' && !store.chart.completed.length
-    await speak(
-      ...(first ? ['我们一起送小船回家吧！'] : []),
-      store.level.demo,
-    )
+    await opening(...(first ? ['我们一起送小船回家吧！'] : []))
   } else if (store.run.phase === 'quiz') {
     if (store.run.kind === 'review') rewind()
     void prompt(true)
@@ -245,15 +283,16 @@ onUnmounted(() => {
       <LessonScene
         :lesson="lesson"
         :reward="held ? reward : ''"
+        :reward-picture="rewardPicture"
         :route-shape="direction"
         :step="store.run.step"
         :total="store.run.stops.length"
         :show-progress="store.run.phase === 'quiz'"
-        :sign="lesson.island === 5 && store.run.phase === 'quiz'"
+        :sign="!held && reading && store.run.phase === 'quiz'"
         :celebrate="!!held"
         :finished="store.run.phase === 'finish'"
         :hull="store.question?.hull || ''"
-        :sign-text="lesson.island === 5 ? store.question?.target : ''"
+        :sign-text="showingExample ? example?.sign : store.question?.target"
         @hint="hint(false)"
       />
       <div v-if="rewinding" class="rewind-veil" aria-hidden="true">
@@ -274,17 +313,22 @@ onUnmounted(() => {
       </template>
 
       <template v-else-if="store.run.phase === 'demo'">
-        <div v-if="demoQuestion" class="samples">
+        <div v-if="demoQuestion" :class="lesson.id === '2-1' ? 'answers' : 'samples'">
           <button
             v-for="(question, index) in demoSamples"
             :key="question.target + index"
             type="button"
-            class="sample"
+            :class="lesson.id === '2-1' ? ['answer', { highlight: flying === index }] : 'sample'"
             :aria-label="'听示范 ' + question.target"
             @click="sample(index)"
           >
+            <RouteShape
+              v-if="lesson.id === '2-1'"
+              :value="index === 0 ? 'flat' : 'rise'"
+              :flying="flying === index"
+            />
             <AnswerTile
-              v-if="lesson.island === 5"
+              v-else-if="lesson.island === 5"
               :value="question.options[0]!"
               :picture="true"
             />
@@ -309,7 +353,7 @@ onUnmounted(() => {
             :playing="playing"
             :failed="failed"
             label="再听示范"
-            @click="speak(lesson.demo)"
+            @click="opening()"
           />
           <GraphicButton
             label="开始练习"
@@ -355,10 +399,16 @@ onUnmounted(() => {
         <SpeakerButton
           :playing="playing"
           :failed="failed"
-          :disabled="busy"
+          :disabled="busy || playing"
           @click="prompt()"
         />
-        <div class="answers">
+        <div v-if="showingExample && example" class="answers">
+          <div class="answer highlight">
+            <span class="pointing-hand"><AppIcon name="point" /></span>
+            <AnswerTile :value="example.picture" :picture="true" />
+          </div>
+        </div>
+        <div v-else class="answers">
           <button
             v-for="option in options"
             :key="option"
@@ -377,7 +427,7 @@ onUnmounted(() => {
             <span v-if="option === demoing" class="pointing-hand" aria-hidden="true">
               <AppIcon name="point" />
             </span>
-            <AnswerTile :value="option" :picture="lesson.island === 5" />
+            <AnswerTile :value="option" :picture="reading" />
           </button>
         </div>
       </template>

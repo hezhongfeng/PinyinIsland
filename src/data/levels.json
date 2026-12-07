@@ -1228,16 +1228,21 @@
         "hull": "ā"
       },
       {
-        "target": "yá",
+        "target": "mǎ",
         "options": [
-          "y",
-          "w"
+          "马",
+          "鹿"
         ],
         "feedback": [
-          "wá",
-          "yá"
+          "mǎ，马。"
         ],
-        "hull": "á"
+        "hull": "",
+        "reading": true,
+        "example": {
+          "sign": "lù",
+          "picture": "鹿",
+          "line": "lù，鹿。"
+        }
       }
     ]
   },
@@ -1780,16 +1785,16 @@
         "hull": ""
       },
       {
-        "target": "cháng",
+        "target": "bāo",
         "options": [
-          "cháng",
-          "chán"
+          "包",
+          "杯"
         ],
         "feedback": [
-          "chán",
-          "cháng"
+          "bāo，包。"
         ],
-        "hull": ""
+        "hull": "",
+        "reading": true
       }
     ]
   },

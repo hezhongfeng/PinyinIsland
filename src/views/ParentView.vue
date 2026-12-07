@@ -27,7 +27,7 @@ const observations = computed(() => {
     (a, b) => a.time - b.time,
   )) {
     const island = levels.find((l) => l.id === r.id)!.island
-    const key = islands[island - 1]!.action + ' · ' + r.label
+    const key = (r.action ?? islands[island - 1]!.action) + ' · ' + r.label
     latest.set(key, {
       helped: r.helped,
       independent: r.independent || !!latest.get(key)?.independent,

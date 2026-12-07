@@ -3,12 +3,14 @@ import { computed, ref } from 'vue'
 import type { Lesson } from '@/data/course'
 import { finishArt, islandArt, nightArt } from '@/data/art'
 import AppIcon from './AppIcon.vue'
+import AnswerTile from './AnswerTile.vue'
 import IslandStage from './IslandStage.vue'
 import NightArt from './NightArt.vue'
 import RouteShape from './RouteShape.vue'
 
 const props = defineProps<{
   lesson: Lesson
+  rewardPicture?: string
   reward: string
   routeShape?: string
   step: number
@@ -79,13 +81,15 @@ const broken = ref(false)
       aria-label="听路牌"
       @click="$emit('hint')"
     >
+      <AppIcon v-if="lesson.island === 4" name="letter" />
       <b v-if="signText" class="pinyin sign-text">{{ signText }}</b>
       <AppIcon v-else name="sign" />
     </button>
     <div v-if="reward" class="reward-bubble">
       <AppIcon name="spark" />
       <b class="pinyin">{{ reward }}</b>
-      <RouteShape v-if="tone" :value="tone" />
+      <RouteShape v-if="tone" :value="tone" :flying="lesson.id === '2-1'" />
+      <AnswerTile v-if="rewardPicture" :value="rewardPicture" :picture="true" />
     </div>
   </div>
 </template>

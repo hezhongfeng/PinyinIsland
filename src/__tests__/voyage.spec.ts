@@ -69,3 +69,40 @@ it('关卡数据与逐关上屏稿中的选项保持一致', async () => {
     choices,
   )
 })
+
+it('复习换边，复用已学配对的提示音，并保存原题记录', () => {
+  let game = useVoyageStore()
+  for (const id of ['1-1', '1-2', '1-3', '1-4', '1-5']) {
+    game.begin(id)
+    game.run!.phase = 'quiz'
+    for (let i = 0; i < 3; i++) game.finishQuestion()
+  }
+  const firstSide = game.chart.log['1-1:0']!.flipped
+  const secondSide = game.chart.log['1-1:1']!.flipped
+  game.review([{ id: '1-1', index: 0 }, { id: '1-1', index: 1 }])
+  expect(game.question).toMatchObject({ target: 'ā', options: ['a', 'e'], feedback: ['ē', 'ā'] })
+  expect(game.run!.flipped).toBe(!firstSide)
+  game.markHelp(true)
+  setActivePinia(createPinia())
+  game = useVoyageStore()
+  expect(game.question!.options).toEqual(['a', 'e'])
+  expect(game.run).toMatchObject({ flipped: !firstSide, mistakes: 1 })
+  game.finishQuestion()
+  expect(game.chart.log['1-1:0']).toMatchObject({ distractor: 'e', flipped: !firstSide, helped: true })
+  expect(game.run!.flipped).toBe(!secondSide)
+})
+
+it('旧档在已替换的第三题续玩，新读图题重新判断是否独立', () => {
+  const game = useVoyageStore()
+  game.chart.completed = levels.slice(0, levels.findIndex((l) => l.id === '3-16')).map((l) => l.id)
+  game.begin('3-16')
+  const saved = JSON.parse(localStorage.getItem('pinyin-island:1')!)
+  Object.assign(saved.main.run, { step: 2, helped: true, mistakes: 1, phase: 'quiz' })
+  delete saved.main.run.exampleSeen
+  localStorage.setItem('pinyin-island:1', JSON.stringify(saved))
+  setActivePinia(createPinia())
+  const resumed = useVoyageStore()
+  expect(resumed.level?.id).toBe('3-16')
+  expect(resumed.question?.target).toBe('mǎ')
+  expect(resumed.run).toMatchObject({ step: 2, helped: false, mistakes: 0, exampleSeen: false })
+})

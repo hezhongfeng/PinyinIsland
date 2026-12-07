@@ -23,6 +23,10 @@ defineProps<{ name: string }>()
       <path d="M16.5 9a4.2 4.2 0 0 1 0 6" />
       <path d="M19 6.2a8.2 8.2 0 0 1 0 11.6" />
     </g>
+    <g v-else-if="name === 'letter'">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="m3 6 9 7 9-7" />
+    </g>
     <g v-else-if="name === 'sign'">
       <path d="M5 3.5h14v8.5H5z" />
       <path d="M12 12v8" />

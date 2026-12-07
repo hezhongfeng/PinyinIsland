@@ -19,7 +19,7 @@ pnpm dev
 
 | 要做什么 | 从哪里开始 |
 | --- | --- |
-| 了解学习顺序、下一版改题与试玩重点 | [关卡设计](docs/levels.md) |
+| 了解学习顺序、跨岛读图与试玩重点 | [关卡设计](docs/levels.md) |
 | 查当前 144 道题的选项、台词和提示音序 | [逐关上屏与录音稿](docs/screen-content.md) |
 | 调整页面、交互或插画 | [界面与美术规范](specs/ui-visual/design.md) |
 | 维护学习记录、离线包或验收版本 | [开发与验收](docs/development.md) |
